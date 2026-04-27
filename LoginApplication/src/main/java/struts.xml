@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts PUBLIC
+   "-//Apache Software Foundation//DTD Struts Configuration 2.0//EN"
+   "http://struts.apache.org/dtds/struts-2.0.dtd">
+
+<struts>
+   <constant name="struts.devMode" value="true" />
+   
+   <package name="action" extends="struts-default">
+
+        <!--LOGIN -->
+        <action name="hello" class="com.demo.LoginAction">
+            <result name="admin">/admin.jsp</result>
+            <result name="user">/user.jsp</result>
+            <result name="error">/error.jsp</result>
+        </action>
+
+        <!-- ADD USER -->
+        <action name="addUser" class="com.demo.UserAction" method="addUser">
+            <result type="redirectAction">getUsers</result>
+        </action>
+
+        <!-- VIEW USERS -->
+        <action name="getUsers" class="com.demo.UserAction" method="getUsers">
+            <result>/view.jsp</result>
+        </action>
+
+        <!-- UPDATE USER -->
+        <action name="updateUser" class="com.demo.UserAction" method="updateUser">
+            <result type="redirectAction">getUsers</result>
+        </action>
+
+        <!-- DELETE USER  -->
+        <action name="deleteUser" class="com.demo.UserAction" method="deleteUser">
+            <result type="redirectAction">getUsers</result>
+        </action>
+
+    </package>
+</struts>
